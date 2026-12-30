@@ -151,7 +151,7 @@ struct UiStrings {
         encCp949 = isKo ? "한국어 (CP949 / EUC-KR)" : "Korean (CP949 / EUC-KR)"
         encSjis = isKo ? "일본어 (Shift-JIS)" : "Japanese (Shift-JIS)"
         encGbk = isKo ? "중국어 (GBK)" : "Chinese (GBK)"
-        language = isKo ? "언어" : "Language"
+        self.language = isKo ? "언어" : "Language"
         langSystem = isKo ? "시스템" : "System"
         langEnglish = "English"
         langKorean = "한국어"

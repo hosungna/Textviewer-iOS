@@ -1,0 +1,19 @@
+# Xcode
+build/
+build-sim/
+DerivedData/
+SourcePackages/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+*.xcuserstate
+
+# The .xcodeproj is committed (generated from project.yml by XcodeGen; needed for Codemagic / Xcode)
+
+# Build logs / screenshots produced by CI
+xcodebuild.log
+screenshots/
+
+# macOS
+.DS_Store

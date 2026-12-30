@@ -1,0 +1,71 @@
+workflows:
+  ios-release:
+    name: iOS Release -> TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      app_store_connect: pickle-golfhandicap-ci
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.hosungna.textviewer
+      vars:
+        XCODE_PROJECT: "Textviewer.xcodeproj"
+        XCODE_SCHEME: "Textviewer"
+        APP_STORE_APPLE_ID: APPSTORE_APP_ID_PLACEHOLDER
+    scripts:
+      - name: Show Xcode version
+        script: xcodebuild -version
+      - name: Set up code signing settings on Xcode project
+        script: xcode-project use-profiles
+      - name: Build ipa for distribution
+        script: |
+          set -o pipefail
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  ios-simulator-build:
+    name: iOS Simulator build (compile check)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      xcode: latest
+      vars:
+        XCODE_PROJECT: "Textviewer.xcodeproj"
+        XCODE_SCHEME: "Textviewer"
+    scripts:
+      - name: Show Xcode version
+        script: xcodebuild -version
+      - name: Resolve Swift packages
+        script: |
+          set -o pipefail
+          xcodebuild -resolvePackageDependencies \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -clonedSourcePackagesDirPath SourcePackages
+      - name: Build for iOS Simulator
+        script: |
+          set -o pipefail
+          xcodebuild -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            -clonedSourcePackagesDirPath SourcePackages \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee xcodebuild.log
+    artifacts:
+      - xcodebuild.log
+      - build/Build/Products/Debug-iphonesimulator/Textviewer.app

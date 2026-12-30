@@ -50,8 +50,8 @@ func readerFont(id: String, size: CGFloat, bold: Bool) -> UIFont {
         return UIFont.monospacedSystemFont(ofSize: size, weight: weight)
     default:
         let base = UIFont.systemFont(ofSize: size, weight: weight)
-        if let desc = base.fontDescriptor.withDesign(.serif), let f = UIFont(descriptor: desc, size: size) {
-            return f
+        if let desc = base.fontDescriptor.withDesign(.serif) {
+            return UIFont(descriptor: desc, size: size)
         }
         return base
     }

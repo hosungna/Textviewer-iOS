@@ -8,9 +8,9 @@ import GoogleMobileAds
 /// before the user has answered the ATT prompt).
 final class AdsManager: ObservableObject {
     /// AdMob (hosungna.cpa@gmail.com / pub-2947983745736162) — iOS app "Textviewer".
-    static let admobAppID = "ca-app-pub-2947983745736162~TEXTVIEWER_IOS_PLACEHOLDER"
+    static let admobAppID = "ca-app-pub-2947983745736162~4294238578"
     /// AdMob iOS Banner ad unit "Textviewer iOS Banner".
-    static let bannerUnitID = "ca-app-pub-2947983745736162/TEXTVIEWER_BANNER_PLACEHOLDER"
+    static let bannerUnitID = "ca-app-pub-2947983745736162/9414703317"
 
     @Published var isReady = false
     private var didStart = false

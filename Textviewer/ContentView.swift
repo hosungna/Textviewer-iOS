@@ -1076,7 +1076,7 @@ struct SettingsSheetView: View {
                     HStack(spacing: 6) {
                         ForEach(READER_THEMES, id: \.id) { th in
                             let isSelected = (th.id == model.themeName)
-                            let border: Color = isSelected ? theme.accent.color : theme.bar.color.mixed(with: theme.barText, 0.2).color
+                            let border: Color = isSelected ? theme.accent.color : theme.bar.mixed(with: theme.barText, 0.2).color
                             Button(action: { model.setTheme(th.id) }) {
                                 Text(t.themeName(th.id))
                                     .font(.system(size: 12))

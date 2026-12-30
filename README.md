@@ -8,12 +8,12 @@ Native SwiftUI iOS app for **Textviewer**, matching the Android v1.0.1 feature s
 | --- | --- |
 | Apple Developer Team | `LK6D22CWRJ` (Individual — Hosung Na) |
 | Bundle ID | `com.hosungna.textviewer` |
-| App Store Connect App ID | PENDING |
+| App Store Connect App ID | 6854234156 (`Textviewer - Book Reader`) |
 | Deployment target | iOS 16.0 |
 | Version | 1.0.0 (Build 1) |
 | AdMob publisher | `pub-2947983745736162` (hosungna.cpa@gmail.com) |
-| AdMob iOS App ID | PENDING |
-| AdMob iOS Banner unit | PENDING |
+| AdMob iOS App ID | `ca-app-pub-2947983745736162~4294238578` |
+| AdMob iOS Banner unit | `ca-app-pub-2947983745736162/9414703317` |
 
 ## Project layout
 

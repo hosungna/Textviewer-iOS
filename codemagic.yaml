@@ -13,7 +13,7 @@ workflows:
       vars:
         XCODE_PROJECT: "Textviewer.xcodeproj"
         XCODE_SCHEME: "Textviewer"
-        APP_STORE_APPLE_ID: APPSTORE_APP_ID_PLACEHOLDER
+        APP_STORE_APPLE_ID: 6854234156
     scripts:
       - name: Show Xcode version
         script: xcodebuild -version

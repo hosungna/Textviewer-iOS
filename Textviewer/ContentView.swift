@@ -918,21 +918,23 @@ struct SideSheetView: View {
         VStack(spacing: 0) {
             SheetHandle(theme: theme)
             VStack(spacing: 8) {
-                HStack(spacing: 4) {
-                    ForEach(0..<3, id: \.self) { i in
-                        Button(action: { model.sideTab = i }) {
-                            Text(titles[i])
-                                .font(.system(size: 14, weight: i == tab ? .bold : .regular))
-                                .foregroundColor(theme.barText.color)
-                                .lineLimit(1)
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 10)
-                                .background(i == tab ? theme.barText.color.opacity(0.14) : Color.clear)
-                                .cornerRadius(5)
+                    HStack(spacing: 4) {
+                        ForEach(0..<3, id: \.self) { i in
+                            let selectedTab = (i == tab)
+                            let tabBg: Color = selectedTab ? theme.barText.color.opacity(0.14) : Color.clear
+                            Button(action: { model.sideTab = i }) {
+                                Text(titles[i])
+                                    .font(.system(size: 14, weight: selectedTab ? .bold : .regular))
+                                    .foregroundColor(theme.barText.color)
+                                    .lineLimit(1)
+                                    .frame(maxWidth: .infinity)
+                                    .padding(.vertical, 10)
+                                    .background(tabBg)
+                                    .cornerRadius(5)
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
-                }
                 if data.entries.isEmpty {
                     Text(data.emptyText)
                         .font(.system(size: 14))
@@ -1073,6 +1075,8 @@ struct SettingsSheetView: View {
                     caption(t.pageColor)
                     HStack(spacing: 6) {
                         ForEach(READER_THEMES, id: \.id) { th in
+                            let isSelected = (th.id == model.themeName)
+                            let border: Color = isSelected ? theme.accent.color : theme.bar.color.mixed(with: theme.barText, 0.2).color
                             Button(action: { model.setTheme(th.id) }) {
                                 Text(t.themeName(th.id))
                                     .font(.system(size: 12))
@@ -1082,7 +1086,7 @@ struct SettingsSheetView: View {
                                     .frame(height: 40)
                                     .background(th.paper.color)
                                     .cornerRadius(5)
-                                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(th.id == model.themeName ? theme.accent.color : theme.bar.color.mixed(with: theme.barText, 0.2).color, lineWidth: 2))
+                                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(border, lineWidth: 2))
                             }
                             .buttonStyle(.plain)
                         }
@@ -1116,6 +1120,9 @@ struct SettingsSheetView: View {
                     caption(t.font)
                     HStack(spacing: 6) {
                         ForEach(["Serif", "Sans", "Monospace"], id: \.self) { fid in
+                            let isSelected = (fid == model.fontName)
+                            let bg: Color = isSelected ? theme.barText.color.opacity(0.14) : Color.clear
+                            let border: Color = isSelected ? theme.accent.color : theme.barText.color.opacity(0.2)
                             Button(action: { model.setFont(fid) }) {
                                 Text(t.fontName(fid))
                                     .font(fontFor(fid, size: 14))
@@ -1123,9 +1130,9 @@ struct SettingsSheetView: View {
                                     .lineLimit(1)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 9)
-                                    .background(fid == model.fontName ? theme.barText.color.opacity(0.14) : Color.clear)
+                                    .background(bg)
                                     .cornerRadius(5)
-                                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(fid == model.fontName ? theme.accent.color : theme.barText.color.opacity(0.2), lineWidth: 1))
+                                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(border, lineWidth: 1))
                             }
                             .buttonStyle(.plain)
                         }
@@ -1164,6 +1171,9 @@ struct SettingsSheetView: View {
                     caption(t.language)
                     HStack(spacing: 6) {
                         ForEach(["system", "en", "ko"], id: \.self) { lid in
+                            let isSelected = (lid == model.languagePref)
+                            let bg: Color = isSelected ? theme.barText.color.opacity(0.14) : Color.clear
+                            let border: Color = isSelected ? theme.accent.color : theme.barText.color.opacity(0.2)
                             Button(action: { model.languagePref = lid }) {
                                 Text(t.languageLabel(lid))
                                     .font(.system(size: 14))
@@ -1171,9 +1181,9 @@ struct SettingsSheetView: View {
                                     .lineLimit(1)
                                     .frame(maxWidth: .infinity)
                                     .padding(.vertical, 9)
-                                    .background(lid == model.languagePref ? theme.barText.color.opacity(0.14) : Color.clear)
+                                    .background(bg)
                                     .cornerRadius(5)
-                                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(lid == model.languagePref ? theme.accent.color : theme.barText.color.opacity(0.2), lineWidth: 1))
+                                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(border, lineWidth: 1))
                             }
                             .buttonStyle(.plain)
                         }
